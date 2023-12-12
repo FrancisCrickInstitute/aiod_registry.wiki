@@ -20,5 +20,5 @@
 ***
 
 ### Issues
-* [[Common Issues | Common Issues]]
+* [[Common Issues]]
 * [[Raising an Issue | Raising Issues]]
