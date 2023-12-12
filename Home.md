@@ -13,4 +13,4 @@ AIoD was developed by the Software Engineering & AI team at the Francis Crick In
 
 
 ## Getting Started
-See [our page on getting started](), or checkout the sidebar if you're looking for something specific!
+See our [[Getting Started]] page, or checkout the sidebar if you're looking for something specific!
