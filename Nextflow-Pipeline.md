@@ -10,6 +10,3 @@
 #### Base Model
 
 #### Model Version
-
-
-https://github.com/guard/guard/wiki/Configuration-files#project-specific-guard-dsl-files
