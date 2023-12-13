@@ -2,7 +2,9 @@ Welcome to the AI OnDemand wiki!
 
 
 ## What is AI OnDemand?
-AI OnDemand (AIoD) is a tool that enables running a variety of deep learning segmentation models with ease, simplifying interacting with these models, and running them at scale on HPC. AIoD is comprised of:
+AI OnDemand (AIoD) is a tool that enables running a variety of deep learning segmentation models with ease, simplifying interacting with these models, and running them at scale on HPC.
+
+AIoD is comprised of:
 - A [**Napari plugin**](https://github.com/FrancisCrickInstitute/ai-on-demand) to load data, select the model, define any relevant parameters, and visualise results (which are fed back live into Napari at runtime)
 - A [**Nextflow pipeline**](https://github.com/FrancisCrickInstitute/Segment-Flow) to define how to run the models, and to manage the flow of data and submitting jobs to the appropriate HPC/Cloud environment
 - A [**model registry**](https://github.com/FrancisCrickInstitute/AIoD-Model-Registry) (this repo!) to define what models are available, where they are located, and any parameters/config needed (which can be edited from the Napari plugin)

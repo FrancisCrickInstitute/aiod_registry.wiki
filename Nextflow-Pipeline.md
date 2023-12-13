@@ -1,12 +1,52 @@
 
 ## Overview
+Nextflow is a scientific workflow system, enabling scalable and reproducible workflows, managing compute resource allocation on a range of systems/environments. Our Nextflow pipeline, [`Segment-Flow`](https://github.com/FrancisCrickInstitute/Segment-Flow), handles the pipeline to run the segmentation models across the input data, splitting the data where necessary to maximise utilisation of large compute, as well as specifying the job submissions and parameterisation of those submitted jobs, scaling the requests to the input data to minimise wait times and compute usage.
 
+This page will provide details on how to add additional models and computation profiles, and give an overview of the available pipelines and their steps.
 
 ## Contributing
 ### Add a Profile
+To run the Nextflow pipeline in a different compute environment, an appropriate [Nextflow profile](https://www.nextflow.io/docs/latest/config.html#config-profiles) will need to be added to the [`Segment-Flow` repo](https://github.com/FrancisCrickInstitute/Segment-Flow).
 
+The key things needed for the profile:
+1. The executor
+    - A list of available executors and their required options can be found in the [Nextflow documentation](https://www.nextflow.io/docs/latest/executor.html)
+2. Options for running jobs with different labels
+    - The specific options will depend upon the executor, but the requirements (memory, time, GPUs etc.) need to be specified for the different type of jobs (specified by different labels)
+    - To see the labels and some example requires, see the [Crick profile](https://github.com/FrancisCrickInstitute/Segment-Flow/blob/master/profiles/crick.conf)
+3. Cache directory for conda environments
+    - The `conda.cacheDir` specifies where conda environments should be stored. A central location ensures these are only constructed once, rather than per user. See [[Caching]] for more details.
+
+`nf-core` has a useful walkthrough on institutional profiles which may help when writing one: https://nf-co.re/docs/usage/tutorials/step_by_step_institutional_profile.
+
+_Note for external users: even though the Crick uses SLURM, there are likely to be differences across institutions in terms of the partition/queue names, and cluster options available!_
 
 ### Add a Model
-#### Base Model
+This section will cover what is needed to add a new model to `Segment-Flow`. To see how to add a model to the model registry, and thus be available from the Napari plugin, see [this page](https://github.com/FrancisCrickInstitute/AIoD-Model-Registry/wiki/Model-Registry#contributing-a-new-model).
 
-#### Model Version
+#### Model Version (Simple)
+As model versions are handled by the model registry schema, an additional version will need to be added to the JSON. See our page on [contributing](https://github.com/FrancisCrickInstitute/AIoD-Model-Registry/wiki/Model-Registry#contributing-a-new-model-version) for more information.
+
+If any additional steps are needed when running the model, either in preprocessing, handling results, or anything else, this will need to be added to the Python script for that model in the [`models` module](https://github.com/FrancisCrickInstitute/Segment-Flow/tree/master/modules/models/resources/usr/bin).
+
+_Note: In the future, it will be possible to add a model version via the Napari plugin, providing no additional changes to the underlying Python script are required._
+
+#### Base Model (Advanced)
+To add a new base model, a new process in the Nextflow pipeline and associated Python script will need to be added.
+
+Additionally, a schema will need to be added to the model registry, details of which can be found here.
+
+If you have any issues with this, or need support, please see our page on [[Raising Issues]].
+
+## Pipelines
+### Inference
+This pipeline runs pre-trained models on the selected data, and consists of several steps:
+1. Download selected model
+    - If the [model schema](https://github.com/FrancisCrickInstitute/AIoD-Model-Registry/wiki/Model-Registry#schema) defines the location as a URL, the model is downloaded into the [model cache](https://github.com/FrancisCrickInstitute/AIoD-Model-Registry/wiki/Caching#caching-models)
+2. Run model on chunks of data
+    - The data is chunked into subsets according to the parameters in the "Advanced Options" section of the Napari plugin (details), and submitted as separate jobs
+    - Any preprocessing and other details of running the model are all contained in the relevant Python script in the [`models` module](https://github.com/FrancisCrickInstitute/Segment-Flow/tree/master/modules/models/resources/usr/bin)
+3. Combine chunks into final stack (1 corresponding output file per input file)
+
+### Fine-tuning/Re-training
+TODO
