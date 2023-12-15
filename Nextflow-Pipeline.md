@@ -27,14 +27,28 @@ This section will cover what is needed to add a new model to `Segment-Flow`. To 
 #### Model Version (Simple)
 As model versions are handled by the model registry schema, an additional version will need to be added to the JSON. See our page on [contributing](https://github.com/FrancisCrickInstitute/AIoD-Model-Registry/wiki/Model-Registry#contributing-a-new-model-version) for more information.
 
-If any additional steps are needed when running the model, either in preprocessing, handling results, or anything else, this will need to be added to the Python script for that model in the [`models` module](https://github.com/FrancisCrickInstitute/Segment-Flow/tree/master/modules/models/resources/usr/bin).
+If any additional steps are needed when running the model, either in preprocessing, handling results, or anything else, this will need to be added to the relevant Python script for that model in the [`models` module](https://github.com/FrancisCrickInstitute/Segment-Flow/tree/master/modules/models/resources/usr/bin).
 
-_Note: In the future, it will be possible to add a model version via the Napari plugin, providing no additional changes to the underlying Python script are required._
+_Note: In the future, it will be possible to add a model version via the Napari plugin, providing no additional changes to the underlying Python script are required!_
 
 #### Base Model (Advanced)
-To add a new base model, a new process in the Nextflow pipeline and associated Python script will need to be added.
+> [!WARNING]
+> Adding a new base model is expected only for model authors, or users sufficiently proficient with running models, using PyTorch/TensorFlow etc. If you want to use a model that is not currently available but do not know how to go about this, please see the [[Raising Issues]] page to raise a request.
 
-Additionally, a schema will need to be added to the model registry, details of which can be found here.
+To add a new base model, a new process in the Nextflow pipeline and an associated Python script will need to be added. This is specific to the model, and so will need to be custom written. At a minimum, Nextflow will provide the following command line arguments to the script:
+- The input filepath (to the image): `--img-path`
+- The filename of the output mask: `--mask-fname`
+- The directory for the output mask: `--output-dir`
+- Filepath for the model checkpoint: `--model-chkpt`
+- The start and end indices for the substack: `--start-idx` & `--end-idx`
+- (Optional) the model type/version: `--model-type`
+- (Optional) a filepath to a model config file to load: `--model-config`
+
+In the [`models` module](https://github.com/FrancisCrickInstitute/Segment-Flow/tree/master/modules/models/resources/usr/bin) we have `utils.py` which provides functions for creating the `argparse` parser to simplify the above, saving the masks, loading the relevant substack for that job, and getting the right device (for PyTorch). Use of these functions, particularly `utils.save_masks`, is mandatory for consistent output.
+
+For examples, please see the existing [model scripts](https://github.com/FrancisCrickInstitute/Segment-Flow/tree/master/modules/models/resources/usr/bin), and the [relevant pipeline processes](https://github.com/FrancisCrickInstitute/Segment-Flow/blob/master/modules/models/main.nf) (all named in the format: `runMODELNAME`).
+
+Additionally, a schema will need to be added to the model registry, details of which can be found [here](https://github.com/FrancisCrickInstitute/AIoD-Model-Registry/wiki/Model-Registry#contributing-a-new-model).
 
 If you have any issues with this, or need support, please see our page on [[Raising Issues]].
 
@@ -44,9 +58,9 @@ This pipeline runs pre-trained models on the selected data, and consists of seve
 1. Download selected model
     - If the [model schema](https://github.com/FrancisCrickInstitute/AIoD-Model-Registry/wiki/Model-Registry#schema) defines the location as a URL, the model is downloaded into the [model cache](https://github.com/FrancisCrickInstitute/AIoD-Model-Registry/wiki/Caching#caching-models)
 2. Run model on chunks of data
-    - The data is chunked into subsets according to the parameters in the "Advanced Options" section of the Napari plugin (details), and submitted as separate jobs
+    - The data is chunked into subsets according to the parameters in the "Advanced Options" section of the Napari plugin (details), and distributed over the available compute as appropriate
     - Any preprocessing and other details of running the model are all contained in the relevant Python script in the [`models` module](https://github.com/FrancisCrickInstitute/Segment-Flow/tree/master/modules/models/resources/usr/bin)
-3. Combine chunks into final stack (1 corresponding output file per input file)
+3. Combine chunks into final stack, such that there is 1 corresponding output file per input file
 
 ### Fine-tuning/Re-training
 TODO
