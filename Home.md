@@ -9,9 +9,10 @@ AIoD is comprised of:
 - A [**Nextflow pipeline**](https://github.com/FrancisCrickInstitute/Segment-Flow) to define how to run the models, and to manage the flow of data and submitting jobs to the appropriate HPC/Cloud environment
 - A [**model registry**](https://github.com/FrancisCrickInstitute/AIoD-Model-Registry) (this repo!) to define what models are available, where they are located, and any parameters/config needed (which can be edited from the Napari plugin)
 
-### Behind AIoD
+### AIoD Development
+AIoD was developed by the [Software Engineering & AI team](https://www.crick.ac.uk/research/platforms-and-facilities/software-engineering-and-artificial-intelligence) at the [Francis Crick Institute](https://www.crick.ac.uk/) to, first and foremost, provide a tailored tool for accelerating research. By working with various groups, primarily the Electron Microscopy STP, we have aimed to create an accessible and useful tool for users at all levels, particularly those working on the microscopes to actually generate the data.
 
-AIoD was developed by the Software Engineering & AI team at the Francis Crick Institute to, first and foremost, provide a tailored tool for accelerating research. By working with various groups, primarily the Electron Microscopy STP, we have aimed to create s
+While our approach is Crick-first, the documentation here covers what is needed for those external to the Crick to get AIoD up and running!
 
 
 ## Getting Started
