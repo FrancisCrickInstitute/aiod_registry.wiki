@@ -15,6 +15,7 @@
 * [Nextflow Pipeline](https://github.com/FrancisCrickInstitute/AIoD-Model-Registry/wiki/Nextflow-Pipeline)
     * [Add a profile](https://github.com/FrancisCrickInstitute/AIoD-Model-Registry/wiki/Nextflow-Pipeline#add-a-profile)
     * [Add a model](https://github.com/FrancisCrickInstitute/AIoD-Model-Registry/wiki/Nextflow-Pipeline#add-a-model)
+* [Caching Models, Results, and Environments](https://github.com/FrancisCrickInstitute/AIoD-Model-Registry/wiki/Caching)
 * [Sharing Models/Results](https://github.com/FrancisCrickInstitute/AIoD-Model-Registry/wiki/Sharing-Outputs)
 
 ***
