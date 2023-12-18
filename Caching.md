@@ -6,7 +6,7 @@ _Note that we refer to these centralised directories as "caches", but they are n
 ## Cache Location
 By default, the central cache directory is `$HOME/.nextflow/aiod`. Both models and results are stored here. This central directory can be changed in 2 ways:
 1. **(Recommended)** Symlinking the folder under `$HOME` (either the whole `.nextflow` folder, or specifically `.nextflow/aiod`) to another location. This could be a central directory for a lab, group, or institution. This would vastly reduce the amount of copies of models and results that exist.
-    - As noted in the [caching results][#caching-results] section below, results are reloaded if the input file, model version and parameters are equivalent. This helps avoid unnecessary computation.
+    - As noted in the [caching results](#caching-results) section below, results are reloaded if the input file, model version and parameters are equivalent. This helps avoid unnecessary computation.
     - We recommend symlinking `$HOME/.nextflow/`, as user home areas are typically small (in HPC settings) and so all Nextflow outputs across any pipeline should be 
 2. **TODO**: Modify the cache directory in the "Advanced Nextflow Settings" dropdown in the Napari plugin
     - This requires manual user input which cannot be relied upon!
