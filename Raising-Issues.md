@@ -5,6 +5,7 @@ In general, you should raise an issue in the relevant GitHub repository:
     - Note that if you get a pop-up in Napari that says "Pipeline Failed", then this is likely to be an error with the Segment-Flow pipeline, so you should raise an issue there instead.
 2. [Segment-Flow (Nextflow) pipeline](https://github.com/FrancisCrickInstitute/Segment-Flow)
 3. [Model registry](https://github.com/FrancisCrickInstitute/AIoD-Model-Registry)
+4. [Utilities functions](https://github.com/FrancisCrickInstitute/aiod_utils)
 
 Specific guidelines for raising issues, if applicable, will be in the README for each of the repos above, but generally it is helpful to provide as much information as possible, notably:
 - A minimal working example to reproduce the error

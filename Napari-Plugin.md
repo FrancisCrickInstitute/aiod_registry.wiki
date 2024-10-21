@@ -9,4 +9,4 @@ For details on how to install the plugin, see the [README in the plugin repo](ht
 > For external users, this will likely need to be done by your local HPC team. Please see [the guide](https://github.com/FrancisCrickInstitute/AIoD-Model-Registry/wiki/Getting-Started#external) for some pointers on setting this up.
 
 ## Usage
-<img src="https://raw.githubusercontent.com/wiki/FrancisCrickInstitute/AIoD-Model-Registry/images/aiod_2023-12-18.png" width="25%">
+For details on how to use the plugin, see the [README in the plugin repo](https://github.com/FrancisCrickInstitute/ai-on-demand?tab=readme-ov-file#usage). Though, ideally it should be fairly self-explanatory!
