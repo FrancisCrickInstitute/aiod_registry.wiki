@@ -48,11 +48,11 @@ To add a new base model, a new process in the Nextflow pipeline and an associate
 - (Optional) the number of Z slices the image has: `--num-slices`
 
 > [!NOTE]
-> The arguments above are determined from the input parameters to the Nextflow pipeline and so are written automatically. If a new model requires additional parameters, these will need to be added to the Nextflow pipeline, and then parsed in the Python script. Please [raise an issue](https://github.com/FrancisCrickInstitute/AIoD-Model-Registry/wiki/Raising-Issues) in this case.
+> The arguments above are determined from the input parameters to the Nextflow pipeline and so are written automatically. If a new model requires additional parameters, these should be handled through the model config. If for some reason they cannot, these will need to be added to the Nextflow pipeline, and then parsed in the Python script. Please [raise an issue](https://github.com/FrancisCrickInstitute/AIoD-Model-Registry/wiki/Raising-Issues) in this case.
 
-In the [`models` module](https://github.com/FrancisCrickInstitute/Segment-Flow/tree/master/modules/models/resources/usr/bin) we have `utils.py` which provides the `argparse` parser to simplify the above, as well as functions for saving the masks, loading the relevant substack for that job, and getting the right device (for PyTorch). Use of these functions is mandatory for consistent output and to ensure the pipeline runs correctly and to simplify future maintenance.
+In the [`models` module](https://github.com/FrancisCrickInstitute/Segment-Flow/tree/master/modules/models/resources/usr/bin) we have `utils.py` which provides the `argparse` parser to handle the above inputs, as well as functions for saving the masks, loading the relevant substack for that job, and getting the right device (for PyTorch). Use of these functions is mandatory for consistent output and to ensure the pipeline runs correctly and to simplify future maintenance.
 
-For examples, please see the existing [model scripts](https://github.com/FrancisCrickInstitute/Segment-Flow/tree/master/modules/models/resources/usr/bin), and the [`runMODEL` process](https://github.com/FrancisCrickInstitute/Segment-Flow/blob/master/modules/models/main.nf) (all named in the format: `run_<model_name>.py`).
+For examples, please see the existing [model scripts](https://github.com/FrancisCrickInstitute/Segment-Flow/tree/master/modules/models/resources/usr/bin), and the [`runMODEL` process](https://github.com/FrancisCrickInstitute/Segment-Flow/blob/master/modules/models/main.nf) (all underlying scripts are named in the format: `run_<model_name>.py`).
 
 Additionally, a schema will need to be added to the model registry, details of which can be found [here](https://github.com/FrancisCrickInstitute/AIoD-Model-Registry/wiki/Model-Registry#contributing-a-new-model).
 
