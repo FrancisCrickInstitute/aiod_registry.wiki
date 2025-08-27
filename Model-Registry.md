@@ -23,6 +23,9 @@ In the [model schema](https://github.com/FrancisCrickInstitute/AIoD-Model-Regist
 
 The Napari UI will automatically update to include this new task, and the model schema will be updated to include this new task as an option for any new models or model versions such that they can pass validation.
 
+### Add a New Filepath
+TODO
+
 ## Schema
 While schema are not always the most readable for humans, a few perspectives are given between:
 - The Pydantic model used for parsing and validation can be found ([here](https://github.com/FrancisCrickInstitute/AIoD-Model-Registry/blob/main/aiod_registry/schema.py))
