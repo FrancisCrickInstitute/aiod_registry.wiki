@@ -63,13 +63,14 @@ If you have any issues with this, or need support, please see our page on [[Rais
 This pipeline runs pre-trained models on the selected data, and consists of several steps:
 1. Download selected model
     - If the [model schema](https://github.com/FrancisCrickInstitute/AIoD-Model-Registry/wiki/Model-Registry#schema) defines the location as a URL, the model is downloaded into the [model cache](https://github.com/FrancisCrickInstitute/AIoD-Model-Registry/wiki/Caching#caching-models)
-2. Split the data into chunks/substacks
+2. Preprocess the data (optional, depends on input parameters)
+3. Split the data into chunks/substacks
     - The data is chunked into subsets according to the `num_substacks` and `overlap` Nextflow parameters
     - These can be modified via a UI in the "Advanced Options" section of the Napari plugin
-3. Run model on chunks of data
+4. Run model on chunks of data
     - Preprocessing (if set) will be applied to each chunk within each job
     - Other details of running the model are all contained in the relevant Python script in the [`models` module](https://github.com/FrancisCrickInstitute/Segment-Flow/tree/master/modules/models/resources/usr/bin)
-4. Combine chunks into final stack, such that there is 1 corresponding output file per input file
+5. Combine chunks into final stack, such that there is 1 corresponding output file per input file
     - Minimal postprocessing to align masks is performedd if the `postprocess` parameter is set
 
 ### Fine-tuning/Re-training
